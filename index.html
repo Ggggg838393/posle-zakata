@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17191d"><title>после заката.exe</title>
+<style>
+:root{--bg:#17191d;--panel:#22262d;--ink:#f2eee8;--muted:#a9a9ad;--orange:#f29a58;--blue:#8eb8cf;--line:#41434a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#343944 0,transparent 35%),var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:22px 18px 50px}.top{font:12px Arial,sans-serif;letter-spacing:3px;color:var(--orange);text-transform:uppercase;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0 14px}
+h1{font:900 clamp(38px,10vw,76px)/.92 Arial,sans-serif;letter-spacing:-4px;margin:42px 0 12px;text-transform:uppercase}h1 span{color:var(--orange)}.sub{color:var(--muted);font:14px Arial,sans-serif;letter-spacing:1px}
+.panel{background:linear-gradient(145deg,#272c34,#1e2228);border:1px solid var(--line);padding:22px;border-radius:4px;margin-top:22px;box-shadow:0 12px 35px #0005}
+.kicker{font:11px Arial,sans-serif;color:var(--orange);letter-spacing:2px;text-transform:uppercase}
+h2{font:700 25px/1.2 Arial,sans-serif;margin:8px 0 14px}p{margin:10px 0 16px}
+button{border:1px solid #6c7078;background:#2c323b;color:var(--ink);padding:13px 16px;margin:6px 6px 0 0;border-radius:3px;font:14px Arial,sans-serif;cursor:pointer;text-align:left}
+button:hover,button:focus{border-color:var(--orange);background:#3a3b3d}button.primary{background:var(--orange);color:#17191d;border-color:var(--orange);font-weight:bold}
+.choice{display:block;width:100%;margin:10px 0}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:1px;margin-top:18px}
+.hidden{display:none}.scene{min-height:220px}.who{color:var(--blue);font:700 13px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}.dialogue{font-size:19px;line-height:1.55}.small{color:var(--muted);font:12px Arial,sans-serif}
+a{color:var(--orange)}footer{margin-top:30px;color:#777;font:11px Arial,sans-serif;text-align:center;letter-spacing:1px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+</style></head>
+<body><main>
+<div class="top"><span>личный архив / 2018</span><span>v. 0.1</span></div>
+<section id="start">
+<h1>после<br><span>заката</span></h1>
+<div class="sub">лето, которое никто не собирался запоминать.</div>
+<div class="panel">
+<div class="kicker">новая игра · эпизод 01</div>
+<h2>Выбери, с кем начнётся эта история</h2>
+<p>Обычная старшая школа. Последние недели перед каникулами. Вечеринки в чужих квартирах, музыка из колонки, разбитые экраны и люди, которых слишком легко запомнить.</p>
+<button class="choice" onclick="begin('Сатору')"><b>Сатору</b> — самоуверенный, шумный, всегда в центре внимания.</button>
+<button class="choice" onclick="begin('Мегуми')"><b>Мегуми</b> — немногословный, наблюдательный, держит дистанцию.</button>
+<button class="choice" onclick="begin('Наоя')"><b>Наоя</b> — язвительный, гордый, привыкший получать желаемое.</button>
+<div class="meta"><span>✦ 2017–2018</span><span>✦ школьное AU</span><span>✦ выборы влияют на диалоги</span></div>
+</div></section>
+<section id="game" class="hidden">
+<div class="top"><span id="route">маршрут</span><span id="place">школа · 16:42</span></div>
+<div class="panel scene">
+<div class="kicker" id="chapter">эпизод 01 / после уроков</div>
+<div class="who" id="speaker">ты</div>
+<div class="dialogue" id="text"></div>
+<hr><div id="choices"></div>
+<div class="meta"><span id="status">отношения: 0</span><span>автосохранение не требуется</span></div>
+</div>
+<button onclick="restart()">↶ начать сначала</button>
+</section>
+<footer>неофициальная фанатская AU-новелла · после заката.exe</footer>
+</main>
+<script>
+let partner='Сатору',score=0,step=0;
+const scenes=[
+{place:'школьный коридор · 16:42',chapter:'эпизод 01 / после уроков',who:'Сатору',text:'Ты уже собралась уходить, когда рядом хлопает дверца шкафчика. Сатору поправляет лямку рюкзака и смотрит на тебя поверх тёмных очков. «У тебя сегодня планы? Только не говори, что опять домой. Юдзи собирает всех вечером».',opts:[['«А ты всегда так приглашаешь людей?»',1,'«Только тех, кто задаёт слишком много вопросов», — ухмыляется он.'],['«Кто ещё будет?»',0,'«Половина школы. И, кажется, Панда притащит колонку».'],['«Я подумаю».',0,'«Звучит как нет. Но я оптимист».']]},
+{place:'школьный двор · 17:05',chapter:'эпизод 01 / короткая дорога',who:'Мегуми',text:'У ворот Мегуми стоит у старого велосипеда, листает что-то в телефоне. Увидев тебя, он убирает экран. «Ты тоже на вечеринку? Лучше приходи не слишком поздно. Там обычно полный хаос».',opts:[['«Ты говоришь так, будто сам не пойдёшь».',1,'«Я не говорил, что не пойду». Он едва заметно улыбается.'],['«Спасибо за предупреждение».',0,'«Просто предупреждаю».'],['«А ты будешь меня там ждать?»',1,'Он на секунду теряется: «Посмотрим».']]},
+{place:'квартира Юдзи · 21:18',chapter:'эпизод 02 / шумные комнаты',who:'ты',text:'В квартире тесно и жарко. Из колонки играет что-то громкое, на подоконнике стоят стаканы с газировкой. Нобара спорит с Маки из-за плейлиста, Юдзи машет тебе рукой. Твой выбранный спутник появляется рядом.',opts:[['Остаться рядом с ним.',1,'Вы находите место у окна, где музыка звучит чуть тише.'],['Пойти к остальным.',0,'Юдзи тут же втягивает тебя в разговор и знакомит со всеми.'],['Выйти на балкон.',1,'Через минуту дверь за спиной тихо открывается.']]},
+{place:'балкон · 22:03',chapter:'эпизод 02 / воздух после музыки',who:'ты',text:'Город внизу мерцает редкими окнами. Ветер шевелит край твоей куртки. Несколько секунд вы молчите, пока он не произносит: «Странно. Внутри столько людей, а нормально поговорить получается только здесь».',opts:[['«Может, дело не в месте?»',1,'Он смотрит на тебя чуть дольше обычного. «Может быть».'],['«Пойдём обратно, а то нас потеряют».',0,'Он кивает и придерживает дверь.'],['«Ты часто сбегаешь с вечеринок?»',1,'«Только когда становится интересно с кем-то одним».']]},
+{place:'заброшенная остановка · 23:11',chapter:'эпизод 03 / после заката',who:'ты',text:'Компания решила пройтись до старой остановки за районом. Кто-то фотографирует вывеску на вспышку, кто-то смеётся. Ты отстаёшь на пару шагов. Он замедляет шаг, чтобы идти рядом.',opts:[['Спросить, зачем он пошёл за тобой.',1,'«Не хотел, чтобы ты шла одна», — отвечает он так, будто это очевидно.'],['Рассказать о своём странном лете.',1,'Он слушает внимательно, не перебивая.'],['Пошутить про его серьёзное лицо.',0,'Он фыркает: «Очень смешно». Но улыбается.']]}
+];
+function begin(name){partner=name;score=0;step=0;document.getElementById('start').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render()}
+function render(){let s=scenes[step];document.getElementById('route').textContent='маршрут: '+partner;document.getElementById('place').textContent=s.place;document.getElementById('chapter').textContent=s.chapter;document.getElementById('speaker').textContent=s.who==='ты'?'ты':(s.who===partner?partner:s.who);document.getElementById('text').textContent=s.text;document.getElementById('status').textContent='симпатия: '+score;let c=document.getElementById('choices');c.innerHTML='';s.opts.forEach((o)=>{let b=document.createElement('button');b.className='choice';b.textContent=o[0];b.onclick=()=>choose(o);c.appendChild(b)})}
+function choose(o){score+=o[1];let c=document.getElementById('choices');c.innerHTML='<p>'+o[2]+'</p>';let b=document.createElement('button');b.className='primary';b.textContent=step===scenes.length-1?'завершить эпизод':'дальше →';b.onclick=()=>{step++;if(step<scenes.length)render();else ending()};c.appendChild(b);document.getElementById('status').textContent='симпатия: '+score}
+function ending(){document.getElementById('chapter').textContent='конец первого эпизода';document.getElementById('speaker').textContent=partner;document.getElementById('text').textContent=score>=4?'«Кажется, это лето будет не таким скучным», — говорит он. Вы ещё не знаете, что будет дальше. Но домой сегодня никто не спешит.':'Вечер заканчивается неожиданно спокойно. Вы обменялись парой фраз и договорились увидеться снова. Кажется, история только начинается.';document.getElementById('choices').innerHTML='<p class="small">Продолжение следует…</p><button class="primary" onclick="restart()">сыграть ещё раз</button>';document.getElementById('place').textContent='00:17 · конец эпизода'}
+function restart(){document.getElementById('game').classList.add('hidden');document.getElementById('start').classList.remove('hidden')}
+</script></body></html>
